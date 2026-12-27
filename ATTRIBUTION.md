@@ -43,6 +43,17 @@ Upstream authors have not been asked to endorse these changes or results.
 Model files, tokenizers and corpus text are obtained separately. Their respective terms
 apply independently of this repository's license.
 
+## Linux recovery experiment
+
+The [Linux walkthrough](benchmarks/linux-recovery.md) uses the native slot API
+from [llama.cpp](https://github.com/ggml-org/llama.cpp), maintained by ggml-org
+and contributors, and its [server container](https://github.com/ggml-org/llama.cpp/blob/master/docs/docker.md).
+[Docker](https://www.docker.com/), [curl](https://curl.se/) and Python run the
+example. [Hugging Face](https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct)
+created SmolLM2-135M-Instruct. [Bartowski](https://huggingface.co/bartowski/SmolLM2-135M-Instruct-GGUF)
+published the Q4_K_M GGUF used in the walkthrough. The example downloads the
+model separately. The large-context measurements used a different model.
+
 ## Cover artwork
 
 The [HorizonKV cover](assets/h0neyb0t-horizonkv.jpg) was created with OpenAI's

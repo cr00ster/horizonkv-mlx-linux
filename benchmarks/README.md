@@ -1,5 +1,9 @@
 # Reproduce the comparison
 
+These instructions cover the Apple silicon MLX benchmark. For Linux, see
+[Save and restore a llama.cpp slot](linux-recovery.md), which includes a
+standalone walkthrough and separate recovery timings.
+
 The two engines run the same Python driver with the same model and prompt.
 Each process loads one model, performs full layerwise prefill, saves a session
 and measures decode. It then closes the cache and reopens the saved prefix

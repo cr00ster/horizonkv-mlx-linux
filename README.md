@@ -38,10 +38,25 @@ The model, prefill activations, temporary reads and OS caches still use memory.
 At 32K, the cold block files and index occupied about 545 MiB. Disk use and
 prefill cost grow with the prompt.
 
+## Linux session recovery
+
+On Linux, [save and restore a llama.cpp slot](benchmarks/linux-recovery.md)
+with a small public model. The walkthrough starts a server, saves a prompt
+to disk, replaces the server process and checks how many tokens a different
+follow-up reuses. You can also [run the MLX tests on a Linux CPU](benchmarks/linux-recovery.md#run-the-mlx-tests-on-a-linux-cpu)
+without downloading model weights.
+
+In a separate 32K Vulkan experiment, the first visible text arrived in **9.40 s**
+with recovery, **9.01 s** with a warm slot and **133.51 s** after rebuilding
+the prompt. Recovery includes saving and checking the file. These are single
+observations with the model loaded. See the [16K and 32K results, including
+startup](benchmarks/linux-recovery.md#recovery-benchmark) for the setup and limits.
+
 ## Installation
 
-Use an Apple silicon Mac with a local SSD and Python 3.12. The synthetic tests
-use MLX, NumPy and pytest. They run without model weights or data.
+For the MLX model benchmark, use an Apple silicon Mac with a local SSD and
+Python 3.12. The synthetic tests use MLX, NumPy and pytest. They run without
+model weights or data.
 
 ```sh
 git clone https://github.com/cr00ster/horizonkv-mlx-decode.git
@@ -110,8 +125,9 @@ a saved prefix can invalidate the snapshot.
 
 ## Limitations
 
-- Validated on macOS with batch size one and the model above. Other model
-  families, hardware backends and concurrent serving are outside the tested scope.
+- We benchmarked MLX inference on macOS with batch size one and the model
+  above. The Linux CPU checks use synthetic inputs. Full-model MLX performance
+  on Linux and concurrent serving remain untested.
 - Cold rows use int8 quantization and selective retrieval. Older facts can be
   missed. A small passkey test cannot establish general generation quality.
 - Refreshes and SSD writes can cause latency spikes. The results compare two
