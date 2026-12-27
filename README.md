@@ -1,5 +1,7 @@
 # HorizonKV — Apple Silicon & Linux
 
+MLX adaptation and Linux benchmarks by **[Chris Russell (@cr00ster)](https://github.com/cr00ster) and the h1ve**.
+
 ![h0neyb0t — HorizonKV for Apple Silicon and Linux. A teal mechanical bee above a glowing honeycomb horizon.](assets/h0neyb0t-horizonkv-linux.jpg)
 
 **On Apple silicon**, keep a small window of recent tokens in memory during

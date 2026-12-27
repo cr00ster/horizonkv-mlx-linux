@@ -10,7 +10,11 @@ readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
 license-files = ["LICENSE", "ATTRIBUTION.md"]
-authors = [{name = "Ash Hart"}, {name = "cr00ster"}]
+authors = [
+    {name = "Ash Hart"},
+    {name = "Chris Russell"},
+    {name = "the h1ve"},
+]
 dependencies = ["mlx>=0.33,<0.34", "numpy>=2,<3"]
 classifiers = [
     "Development Status :: 3 - Alpha",

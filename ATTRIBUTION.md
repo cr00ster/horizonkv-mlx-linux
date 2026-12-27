@@ -1,23 +1,31 @@
 # Attribution and provenance
 
+## Chris Russell and the h1ve
+
+**[Chris Russell (@cr00ster)](https://github.com/cr00ster) and the h1ve**
+developed this independent MLX adaptation and ran the Apple silicon and Linux
+benchmarks. Chris Russell maintains the repository.
+
+Our changes include single-token DeepSeek-V2 projections using packed weights,
+a circular hot buffer, block-aligned spills, bounded retrieval during decode,
+cache accounting and safer session file creation. We also built the
+[regression suite](tests/test_decode.py), [resume example](examples/resume.py)
+and [paired MLX benchmark](benchmarks/README.md), and documented the
+[Linux recovery experiment](benchmarks/linux-recovery.md).
+
 ## HorizonKV
 
 **Ash Hart ([@ashhart](https://github.com/ashhart))** created [HorizonKV](https://github.com/ashhart/HKV).
 This independent adaptation is based on [HKV commit `29b30469`](https://github.com/ashhart/HKV/tree/29b30469a6405ccbc18466fe9efe968bd89a033c).
 The [MIT license](LICENSE) preserves the original copyright notice and permission terms.
+Our contributions use the same terms. Upstream authors have not been asked to endorse
+these changes or results.
 
 | Distributed file | Origin and scope |
 | --- | --- |
 | [MLA engine](src/hkv_mlx_decode/mla.py) | Adapted from [`horizonkv/mla.py`](https://github.com/ashhart/HKV/blob/29b30469a6405ccbc18466fe9efe968bd89a033c/horizonkv/mla.py). Hart's work includes the compressed cache, disk block format, bounding box index, span retrieval, attention wrapper, layerwise prefill and session format. |
 | [Integration tests](tests/test_integration.py) | Adapted from the two MLA tests in [`tests/test_horizonkv_universal.py`](https://github.com/ashhart/HKV/blob/29b30469a6405ccbc18466fe9efe968bd89a033c/tests/test_horizonkv_universal.py). They call this package's smaller API. |
 | [Benchmark](benchmarks/benchmark.py) | The `wikitext_documents` helper comes from [`palimpsest/data_mix.py`](https://github.com/ashhart/HKV/blob/29b30469a6405ccbc18466fe9efe968bd89a033c/palimpsest/data_mix.py). |
-
-Chris Russell ([@cr00ster](https://github.com/cr00ster)) maintains this adaptation. Changes include
-single-token DeepSeek-V2 projections using the packed weights, a circular hot buffer,
-block-aligned spills, bounded decode retrieval, cache accounting and safer session file
-creation. The [regression suite](tests/test_decode.py), [resume example](examples/resume.py)
-and paired benchmark accompany these changes. Contributions here use the same MIT terms.
-Upstream authors have not been asked to endorse these changes or results.
 
 ## Methods, model and data
 
@@ -57,10 +65,9 @@ model separately. The large-context measurements used a different model.
 ## Cover artwork
 
 The [Apple Silicon & Linux cover](assets/h0neyb0t-horizonkv-linux.jpg)
-updates the [original MLX cover](assets/h0neyb0t-horizonkv.jpg). Both were
-created with OpenAI's image generation tool using the
-[teal mechanical bee](https://h0neyb0t.com/bee-teal.webp) and visual identity
-of [h0neyb0t](https://h0neyb0t.com/) as references.
+updates the [original MLX cover](assets/h0neyb0t-horizonkv.jpg). Both are AI-generated
+illustrations based on [h0neyb0t](https://h0neyb0t.com/)'s visual identity and
+[teal mechanical bee](https://h0neyb0t.com/bee-teal.webp).
 
 ## Software and tools
 
@@ -75,7 +82,7 @@ of [h0neyb0t](https://h0neyb0t.com/) as references.
   [Ruff](https://github.com/astral-sh/ruff) support packaging, testing and formatting.
 - [Gitleaks](https://github.com/gitleaks/gitleaks) checked the public export for secrets.
   [Git](https://git-scm.com/) and [GitHub CLI](https://github.com/cli/cli) were used for version control and publication.
-- [OpenAI Codex](https://openai.com/codex/) assisted with implementation, testing and
-  documentation. [OpenCodeReview](https://github.com/alibaba/open-code-review) with
+- We used AI assistance for implementation, testing and documentation.
+  [OpenCodeReview](https://github.com/alibaba/open-code-review) with
   [DeepSeek](https://www.deepseek.com/) and [Gemma](https://ai.google.dev/gemma)
   models assisted with review. [Ollama](https://github.com/ollama/ollama) ran Gemma.
