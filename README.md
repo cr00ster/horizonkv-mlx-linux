@@ -1,5 +1,7 @@
 # HorizonKV MLX Decode
 
+![h0neyb0t — HorizonKV MLX Decode. A teal mechanical bee above a glowing honeycomb horizon.](assets/h0neyb0t-horizonkv.jpg)
+
 A disk-backed KV cache for single-sequence inference with DeepSeek-V2 on Apple
 silicon. The model keeps a small window of recent tokens in MLX arrays and reads
 selected older tokens from SSD. During decode it attends directly to compressed

@@ -43,6 +43,12 @@ Upstream authors have not been asked to endorse these changes or results.
 Model files, tokenizers and corpus text are obtained separately. Their respective terms
 apply independently of this repository's license.
 
+## Cover artwork
+
+The [HorizonKV cover](assets/h0neyb0t-horizonkv.jpg) was created with OpenAI's
+image generation tool using the [teal mechanical bee](https://h0neyb0t.com/bee-teal.webp)
+and visual identity of [h0neyb0t](https://h0neyb0t.com/) as references.
+
 ## Software and tools
 
 - [Python](https://www.python.org/) and [NumPy](https://numpy.org/) provide the runtime,
