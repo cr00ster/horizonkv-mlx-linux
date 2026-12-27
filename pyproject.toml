@@ -24,7 +24,7 @@ bench = ["mlx-lm==0.32.2", "datasets>=4,<6"]
 dev = ["pytest>=8", "ruff>=0.14"]
 
 [project.urls]
-Repository = "https://github.com/cr00ster/horizonkv-mlx-decode"
+Repository = "https://github.com/cr00ster/horizonkv-mlx-linux"
 Upstream = "https://github.com/ashhart/HKV"
 
 [tool.setuptools.packages.find]

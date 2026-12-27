@@ -1,18 +1,34 @@
-# HorizonKV MLX Decode
+# HorizonKV — Apple Silicon & Linux
 
-![h0neyb0t — HorizonKV MLX Decode. A teal mechanical bee above a glowing honeycomb horizon.](assets/h0neyb0t-horizonkv.jpg)
+![h0neyb0t — HorizonKV for Apple Silicon and Linux. A teal mechanical bee above a glowing honeycomb horizon.](assets/h0neyb0t-horizonkv-linux.jpg)
 
-A disk-backed KV cache for single-sequence inference with DeepSeek-V2 on Apple
-silicon. The model keeps a small window of recent tokens in MLX arrays and reads
-selected older tokens from SSD. During decode it attends directly to compressed
-latents, avoiding a full projection of the active window for every new token.
+**On Apple silicon**, keep a small window of recent tokens in memory during
+MLX inference and read selected older tokens from SSD.
 
-This is an independent adaptation of **[HorizonKV by Ash Hart](https://github.com/ashhart/HKV)**.
-It focuses on the MLX multi-head latent attention (MLA) path. See
-[attribution and provenance](ATTRIBUTION.md) for upstream files, papers, data
-and tools.
+**On Linux**, [save a llama.cpp session](benchmarks/linux-recovery.md),
+restart the server and ask a new question without processing the whole
+prompt again.
+
+The MLX implementation is an independent adaptation of
+**[HorizonKV by Ash Hart](https://github.com/ashhart/HKV)** for DeepSeek-V2.
+It attends directly to compressed latents during single-token decode.
+The Linux recovery experiment uses llama.cpp's native slot format. The two
+session formats are incompatible. See [attribution and provenance](ATTRIBUTION.md).
+
+## Platform support
+
+| Platform and backend | What we tested | Get started |
+| --- | --- | --- |
+| Apple silicon · MLX | DeepSeek-Coder-V2 Lite decode, memory use and retrieval from 4K to 32K | [Install the MLX package](#installation) |
+| Linux x86-64 · MLX CPU | All 15 synthetic tests passed with the same Python source | [Run the CPU tests](benchmarks/linux-recovery.md#run-the-mlx-tests-on-a-linux-cpu) |
+| Linux x86-64 · llama.cpp CPU | Saved a slot, replaced the server and verified reuse on a new question | [Try the Docker walkthrough](benchmarks/linux-recovery.md#try-a-small-model-on-linux) |
+| Linux · AMD GPU with Vulkan | Measured llama.cpp recovery at 16K and 32K on Radeon 8060S | [See the recovery benchmark](benchmarks/linux-recovery.md#recovery-benchmark) |
+
+Full-model MLX inference on a Linux GPU remains untested.
 
 ## Results
+
+### Apple silicon MLX decode
 
 We ran each engine twice on an Apple M5 Ultra and reversed the order on the
 second pass. Speeds are in tokens per second. Decode KV is the largest sample
@@ -38,19 +54,20 @@ The model, prefill activations, temporary reads and OS caches still use memory.
 At 32K, the cold block files and index occupied about 545 MiB. Disk use and
 prefill cost grow with the prompt.
 
-## Linux session recovery
+### Linux session recovery
 
-On Linux, [save and restore a llama.cpp slot](benchmarks/linux-recovery.md)
-with a small public model. The walkthrough starts a server, saves a prompt
-to disk, replaces the server process and checks how many tokens a different
-follow-up reuses. You can also [run the MLX tests on a Linux CPU](benchmarks/linux-recovery.md#run-the-mlx-tests-on-a-linux-cpu)
-without downloading model weights.
+On a Radeon 8060S, we asked a follow-up question about the same files after
+an interruption. The table shows seconds to first visible text with the model
+loaded. Recovery includes the cost of saving, verifying and restoring the slot.
 
-In a separate 32K Vulkan experiment, the first visible text arrived in **9.40 s**
-with recovery, **9.01 s** with a warm slot and **133.51 s** after rebuilding
-the prompt. Recovery includes saving and checking the file. These are single
-observations with the model loaded. See the [16K and 32K results, including
-startup](benchmarks/linux-recovery.md#recovery-benchmark) for the setup and limits.
+| Context | Rebuild prompt | Warm slot | Recover from disk |
+| ---: | ---: | ---: | ---: |
+| 16K | 67.27 s | 8.38 s | **8.81 s** |
+| 32K | 133.51 s | 9.01 s | **9.40 s** |
+
+Each path ran once per length and returned the correct value and filename.
+These timings measure the wait before the answer begins. They do not establish
+a higher token generation rate. [See the method and full restart timings](benchmarks/linux-recovery.md#recovery-benchmark).
 
 ## Installation
 
@@ -59,8 +76,8 @@ Python 3.12. The synthetic tests use MLX, NumPy and pytest. They run without
 model weights or data.
 
 ```sh
-git clone https://github.com/cr00ster/horizonkv-mlx-decode.git
-cd horizonkv-mlx-decode
+git clone https://github.com/cr00ster/horizonkv-mlx-linux.git
+cd horizonkv-mlx-linux
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -e '.[dev]'
@@ -126,8 +143,7 @@ a saved prefix can invalidate the snapshot.
 ## Limitations
 
 - We benchmarked MLX inference on macOS with batch size one and the model
-  above. The Linux CPU checks use synthetic inputs. Full-model MLX performance
-  on Linux and concurrent serving remain untested.
+  above. We have not tested concurrent serving.
 - Cold rows use int8 quantization and selective retrieval. Older facts can be
   missed. A small passkey test cannot establish general generation quality.
 - Refreshes and SSD writes can cause latency spikes. The results compare two
