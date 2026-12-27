@@ -1,0 +1,29 @@
+# Python, tools and editor state
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+.DS_Store
+.vscode/
+.idea/
+.env
+.env.*
+
+# Keep model weights, datasets and user sessions private
+.cache/
+models/
+datasets/
+sessions/
+results/
+*.safetensors
+*.gguf
+*.mla.blk
+*.mla.box
+*.npz
+meta.json
+*.log
